@@ -29,7 +29,7 @@ env:
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
-  KERNELSU_SOURCE : "https://git.zako.shirkneko.top:20004/yeruiqi-alpha/SukiSU/kernel/setup.sh"
+  KERNELSU_SOURCE : "https://git.zako.shirkneko.top:20004/yeruiqi-alpha/SukiSU/src/branch/builtin/kernel/setup.sh"
   KERNELSU_BRANCH : "builtin"
 
   KERNELSU_AUTO_GET : "false" # if u want easy setting kernelsu, u can true.
