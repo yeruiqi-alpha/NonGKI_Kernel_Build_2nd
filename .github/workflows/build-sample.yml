@@ -29,11 +29,11 @@ env:
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
-  KERNELSU_SOURCE : "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/builtin/kernel/setup.sh"
-  KERNELSU_BRANCH : ""
+  KERNELSU_SOURCE : "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU"
+  KERNELSU_BRANCH : "builtin"
 
-  KERNELSU_AUTO_GET : "true" # if u want easy setting kernelsu, u can true.
-  KERNELSU_AUTO_FORK : "sukisu" # xxksu, rsuntk, next, bakasu and sukisu
+  KERNELSU_AUTO_GET : "false" # if u want easy setting kernelsu, u can true.
+  KERNELSU_AUTO_FORK : "" # xxksu, rsuntk, next, bakasu and sukisu
 
   SUSFS_ENABLE : true
   SUSFS_FIXED : false
@@ -54,7 +54,7 @@ env:
   PACK_METHOD: "AnyKernel3" # Anykernel3 need SOURCE and BRANCH, MKBOOTIMG needn't it.
   PACK_KMODULES: "false" # if u want pack kernel modules (.ko) into Anykernel3.
 
-  KERNELSU_METHOD: "shell" # shell, manual and only.
+  KERNELSU_METHOD: "manual" # shell, manual and only.
 
   PATCHES_SOURCE: "author/source" # [your_name]/[your_patch] -> gooder123/NonGKI_Patcher
   PATCHES_BRANCH: "branch" # [your_branch] -> main
