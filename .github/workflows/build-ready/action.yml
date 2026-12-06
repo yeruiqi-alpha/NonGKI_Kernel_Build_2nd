@@ -104,6 +104,8 @@ runs:
           cd $GITHUB_WORKSPACE/device_kernel
 
           echo "::group::[+] Starting clean hook..."
+          cp /tmp/Bin/clean_hook.sh ./
+          bash clean_hook.sh
           echo "::endgroup::"
           echo "[+] Cleaned hook."
 
@@ -282,25 +284,33 @@ runs:
 
           }
 
-if [ "$KPM_INLINE" == "true" ]; then
+          if [[ "${{ env.KERNELSU_SOURCE }}" == *SukiSU* ]] || [[ "${{ env.KERNELSU_AUTO_FORK }}" == "sukisu" ]] && [[ "${{ env.KPM_INLINE }}" == "true" ]]; then
             echo "[+] Detected SukiSU-Ultra and enabled KPM Inline."
             ENABLE_KPM_CONFIGS
 
             if [ -f "include/linux/set_memory.h" ]; then
                 GET_KPM_TOOLS
+
             else
                 cp /tmp/Patches/Patch/set_memory_to_49_and_low.patch ./
                 patch -p1 < set_memory_to_49_and_low.patch || true
                 echo "[+] Patch set_memory successfully !"
                 echo "[-] If have patch error (.rej), manual fixed it."
                 GET_KPM_TOOLS
+
             fi
 
-          elif [ "$KPM_KPATCH_NEXT" == "true" ]; then
+          elif [[ "${{ env.KERNELSU_SOURCE }}" != *SukiSU* ]] || [[ "${{ env.KERNELSU_AUTO_FORK }}" != "sukisu" ]] && [[ "${{ env.KPM_INLINE }}" == "true" ]]; then
+            echo "[-] Your KernelSU Fork could not support KPM Inline!"
+            false
+
+          elif [[ "${{ env.KPM_KPATCH_NEXT }}" == "true" ]]; then
             GET_KPATCH_NEXT_TOOLS
+
           else
             ENABLE_KPM_CONFIGS
             echo "[+] Necessary configuration items have been enabled for the KPM feature."
+
           fi
 
       - name: Set KSU and SUSFS for DEFCONFIG
